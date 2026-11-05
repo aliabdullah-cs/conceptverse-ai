@@ -148,7 +148,7 @@ No model output is evaluated as JavaScript or Python. This is the key security b
 ### 1. Clone and configure
 
 ```bash
-git clone <repository-url> conceptverse-ai
+git clone https://github.com/aliabdullah-cs/conceptverse-ai.git
 cd conceptverse-ai
 ```
 
