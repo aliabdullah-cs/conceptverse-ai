@@ -42,6 +42,8 @@ media/
 .coverage.*
 coverage.xml
 htmlcov/
+.schema.yml
+schema.yml
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -85,4 +87,5 @@ Desktop.ini
 # Local scratch files
 # ---------------------------------------------------------------------------
 frontend/smoke.mjs
+frontend/labs-smoke.mjs
 *.log
