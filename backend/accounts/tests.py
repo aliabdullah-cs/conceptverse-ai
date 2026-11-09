@@ -1,7 +1,6 @@
-from rest_framework.test import APITestCase
+from rest_framework.test import APIClient, APITestCase
 
 from .models import User
-
 
 REGISTER_PAYLOAD = {
     "display_name": "Nadia Rahman",
@@ -162,3 +161,73 @@ class DemoCredentialsTests(APITestCase):
             response.json(),
             {"enabled": False, "email": "", "password": ""},
         )
+
+
+class LogoutTests(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="logout@example.com",
+            password="StrongPass123!",
+            display_name="Logout User",
+        )
+        response = self.client.post(
+            "/api/auth/login/",
+            {"email": "logout@example.com", "password": "StrongPass123!"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.tokens = response.json()["tokens"]
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {self.tokens['access']}")
+
+    def test_logout_blacklists_the_refresh_token(self):
+        response = self.client.post(
+            "/api/auth/logout/",
+            {"refresh": self.tokens["refresh"]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 204)
+
+        refresh = APIClient().post(
+            "/api/auth/refresh/",
+            {"refresh": self.tokens["refresh"]},
+            format="json",
+        )
+        self.assertEqual(refresh.status_code, 401)
+
+    def test_logout_requires_authentication(self):
+        response = APIClient().post(
+            "/api/auth/logout/",
+            {"refresh": self.tokens["refresh"]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 401)
+
+    def test_logout_rejects_invalid_refresh_token(self):
+        response = self.client.post(
+            "/api/auth/logout/", {"refresh": "not-a-token"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_logout_rejects_another_users_refresh_token(self):
+        other = User.objects.create_user(
+            email="other-logout@example.com",
+            password="StrongPass123!",
+            display_name="Other User",
+        )
+        other_login = APIClient().post(
+            "/api/auth/login/",
+            {"email": other.email, "password": "StrongPass123!"},
+            format="json",
+        )
+        other_refresh = other_login.json()["tokens"]["refresh"]
+
+        response = self.client.post(
+            "/api/auth/logout/", {"refresh": other_refresh}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+
+        # The other user's session must remain usable.
+        refresh = APIClient().post(
+            "/api/auth/refresh/", {"refresh": other_refresh}, format="json"
+        )
+        self.assertEqual(refresh.status_code, 200)

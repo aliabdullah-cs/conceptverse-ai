@@ -8,7 +8,6 @@ from accounts.models import User
 from learning.models import Lesson, QuizAttempt, SavedLesson
 from learning.services import generate_lesson_for_user, submit_quiz_attempt
 
-
 DEMO_LESSONS = [
     ("Binary Search", "computer-science", "beginner", 0, 3, "all"),
     ("Projectile Motion", "physics", "beginner", 1, 2, "mixed"),

@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from django.core.cache import cache
 from django.core.management import call_command
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase
 from rest_framework.test import APIClient, APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
@@ -147,8 +147,10 @@ class LessonGenerationTests(LessonApiTestCase):
 
         response = self.client.get("/api/lessons/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.json()), 1)
-        self.assertEqual(response.json()[0]["title"], "Binary Search")
+        body = response.json()
+        self.assertEqual(body["count"], 1)
+        self.assertEqual(len(body["results"]), 1)
+        self.assertEqual(body["results"][0]["title"], "Binary Search")
 
 
 class LessonOwnershipTests(LessonApiTestCase):
@@ -286,7 +288,7 @@ class QuizTests(LessonApiTestCase):
         self.assertEqual(response.status_code, 201)
         body = response.json()
         self.assertEqual(body["score"], 0)
-        for result, question in zip(body["results"], self.questions):
+        for result, question in zip(body["results"], self.questions, strict=True):
             self.assertEqual(result["correct_index"], question.answer_index)
             self.assertEqual(result["chosen_index"], (question.answer_index + 1) % 4)
             self.assertFalse(result["is_correct"])
@@ -352,13 +354,13 @@ class SaveAndProgressTests(LessonApiTestCase):
         self.assertEqual(first.status_code, 200)
         self.assertTrue(first.json()["saved"])
         self.assertEqual(
-            len(self.client.get("/api/lessons/?saved=true").json()), 1
+            len(self.client.get("/api/lessons/?saved=true").json()["results"]), 1
         )
 
         second = self.client.post(f"/api/lessons/{self.lesson.id}/save/")
         self.assertFalse(second.json()["saved"])
         self.assertEqual(
-            len(self.client.get("/api/lessons/?saved=true").json()), 0
+            len(self.client.get("/api/lessons/?saved=true").json()["results"]), 0
         )
         self.assertFalse(SavedLesson.objects.filter(user=self.user).exists())
 
@@ -565,3 +567,35 @@ class CuratedContentTests(SimpleTestCase):
         self.assertEqual(provider, "mock")
         self.assertIn(content.visualization.key, VISUALIZATIONS)
         self.assertEqual(len(content.quiz), 3)
+
+
+class LessonPaginationTests(LessonApiTestCase):
+    def setUp(self):
+        super().setUp()
+        for index in range(13):
+            Lesson.objects.create(
+                user=self.user,
+                title=f"Lesson {index:02d}",
+                subject_name="Computer Science",
+                summary="A paginated lesson.",
+                visualization_key="array-search",
+            )
+
+    def test_lesson_list_is_paginated(self):
+        response = self.client.get("/api/lessons/")
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["count"], 13)
+        self.assertEqual(len(body["results"]), 12)
+        self.assertIsNotNone(body["next"])
+
+    def test_page_size_query_parameter_is_supported(self):
+        response = self.client.get("/api/lessons/?page_size=5")
+
+        self.assertEqual(len(response.json()["results"]), 5)
+
+    def test_page_size_is_capped(self):
+        response = self.client.get("/api/lessons/?page_size=500")
+
+        self.assertEqual(len(response.json()["results"]), 13)

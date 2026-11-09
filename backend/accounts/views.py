@@ -1,12 +1,19 @@
 from django.conf import settings
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
+from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from .serializers import (
+    AuthResponseSerializer,
+    DemoCredentialsSerializer,
     LoginSerializer,
+    LogoutSerializer,
     ProfileSerializer,
     RegisterSerializer,
     UserSerializer,
@@ -23,6 +30,11 @@ class RegisterThrottle(AnonRateThrottle):
     scope = "register"
 
 
+@extend_schema(
+    request=RegisterSerializer,
+    responses={201: AuthResponseSerializer},
+    description="Create an account and return JWT access/refresh tokens.",
+)
 class RegisterView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
@@ -35,6 +47,11 @@ class RegisterView(APIView):
         return Response(auth_payload(user), status=status.HTTP_201_CREATED)
 
 
+@extend_schema(
+    request=LoginSerializer,
+    responses={200: AuthResponseSerializer},
+    description="Authenticate with email and password.",
+)
 class LoginView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
@@ -49,6 +66,46 @@ class LoginView(APIView):
         return Response(auth_payload(user), status=status.HTTP_200_OK)
 
 
+@extend_schema(
+    request=LogoutSerializer,
+    responses={204: None},
+    description="Blacklist the supplied refresh token.",
+)
+class LogoutView(APIView):
+    """Blacklist the caller's refresh token so logout is effective server-side."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = LogoutSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            token = RefreshToken(serializer.validated_data["refresh"])
+        except TokenError as exc:
+            raise ValidationError(
+                {"refresh": "This refresh token is invalid or already revoked."}
+            ) from exc
+
+        if str(token["user_id"]) != str(request.user.pk):
+            raise ValidationError(
+                {"refresh": "This refresh token does not belong to this account."}
+            )
+
+        token.blacklist()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@extend_schema(
+    methods=["GET"],
+    responses={200: UserSerializer},
+    description="Read the current profile.",
+)
+@extend_schema(
+    methods=["PATCH"],
+    request=ProfileSerializer,
+    responses={200: UserSerializer},
+    description="Update the current profile.",
+)
 class MeView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -64,6 +121,10 @@ class MeView(APIView):
         return Response(UserSerializer(request.user).data)
 
 
+@extend_schema(
+    responses={200: DemoCredentialsSerializer},
+    description="Return demo credentials only when the demo account is enabled.",
+)
 class DemoCredentialsView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]

@@ -11,7 +11,6 @@ from django.utils.text import slugify
 from catalog.models import Subject, Topic
 from catalog.visualizations import match_topic_key
 
-from .ai.content import curated_lesson
 from .ai.service import (
     answer_lesson_question,
     generate_lesson_content,

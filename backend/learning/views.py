@@ -1,18 +1,24 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Prefetch
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Lesson, QuizAttempt, SavedLesson, TutorMessage
+from .pagination import LessonPagination
 from .serializers import (
     AskTutorSerializer,
     GenerateLessonSerializer,
     LessonDetailSerializer,
     LessonListSerializer,
+    ProgressSummarySerializer,
+    QuizResultSerializer,
     QuizSubmitSerializer,
+    SaveToggleSerializer,
     TutorMessageSerializer,
+    TutorResponseSerializer,
 )
 from .services import (
     ask_tutor,
@@ -49,9 +55,37 @@ def lesson_queryset(user):
     )
 
 
+@extend_schema(
+    parameters=[
+        OpenApiParameter(
+            "saved", str, OpenApiParameter.QUERY, description="Filter saved lessons."
+        ),
+        OpenApiParameter(
+            "subject", str, OpenApiParameter.QUERY, description="Subject slug."
+        ),
+        OpenApiParameter(
+            "difficulty",
+            str,
+            OpenApiParameter.QUERY,
+            description="beginner, intermediate, or advanced.",
+        ),
+        OpenApiParameter(
+            "search", str, OpenApiParameter.QUERY, description="Case-insensitive title search."
+        ),
+        OpenApiParameter(
+            "page", int, OpenApiParameter.QUERY, description="Page number."
+        ),
+        OpenApiParameter(
+            "page_size",
+            int,
+            OpenApiParameter.QUERY,
+            description="Page size (maximum 50).",
+        ),
+    ]
+)
 class LessonListView(generics.ListAPIView):
     serializer_class = LessonListSerializer
-    pagination_class = None
+    pagination_class = LessonPagination
 
     def get_queryset(self):
         queryset = lesson_queryset(self.request.user)
@@ -68,6 +102,11 @@ class LessonListView(generics.ListAPIView):
         return queryset.order_by("-created_at")
 
 
+@extend_schema(
+    request=GenerateLessonSerializer,
+    responses={200: LessonDetailSerializer, 201: LessonDetailSerializer},
+    description="Generate or reuse a lesson and its quiz.",
+)
 class GenerateLessonView(APIView):
     throttle_classes = [AiThrottle]
 
@@ -107,6 +146,11 @@ class LessonDetailView(generics.RetrieveDestroyAPIView):
         return lesson_queryset(self.request.user)
 
 
+@extend_schema(
+    request=None,
+    responses={200: SaveToggleSerializer},
+    description="Toggle whether a lesson is saved to the current user's library.",
+)
 class SaveLessonView(APIView):
     def post(self, request, pk):
         lesson = generics.get_object_or_404(
@@ -116,6 +160,11 @@ class SaveLessonView(APIView):
         return Response({"saved": saved})
 
 
+@extend_schema(
+    request=AskTutorSerializer,
+    responses={201: TutorResponseSerializer},
+    description="Ask the lesson tutor a grounded follow-up question.",
+)
 class AskTutorView(APIView):
     throttle_classes = [AiThrottle]
 
@@ -138,6 +187,11 @@ class AskTutorView(APIView):
         )
 
 
+@extend_schema(
+    request=QuizSubmitSerializer,
+    responses={201: QuizResultSerializer},
+    description="Score a quiz attempt and return per-question explanations.",
+)
 class SubmitQuizView(APIView):
     def post(self, request, pk):
         lesson = generics.get_object_or_404(
@@ -171,6 +225,10 @@ class SubmitQuizView(APIView):
         )
 
 
+@extend_schema(
+    responses={200: ProgressSummarySerializer},
+    description="Aggregate lesson, quiz, streak, and subject activity.",
+)
 class ProgressSummaryView(APIView):
     def get(self, request):
         return Response(progress_summary(request.user))

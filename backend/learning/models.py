@@ -151,11 +151,11 @@ class QuizAttempt(models.Model):
         ordering = ["-created_at"]
         indexes = [models.Index(fields=["user", "-created_at"])]
 
+    def __str__(self):
+        return f"{self.score}/{self.total} on {self.quiz.lesson.title}"
+
     @property
     def percent(self):
         if not self.total:
             return 0
         return round((self.score / self.total) * 100)
-
-    def __str__(self):
-        return f"{self.score}/{self.total} on {self.quiz.lesson.title}"

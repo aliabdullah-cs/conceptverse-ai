@@ -1,4 +1,5 @@
 from django.core.management import call_command
+from django.db import IntegrityError
 from django.test import SimpleTestCase, TestCase
 from rest_framework.test import APITestCase
 
@@ -35,7 +36,7 @@ class CatalogSeedTests(TestCase):
 
     def test_topics_are_unique_per_subject(self):
         topic = Topic.objects.first()
-        with self.assertRaises(Exception):
+        with self.assertRaises(IntegrityError):
             Topic.objects.create(
                 subject=topic.subject,
                 title=topic.title,
