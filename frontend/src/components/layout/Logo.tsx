@@ -10,7 +10,14 @@ export function Logo({ showWordmark = true }: { showWordmark?: boolean }) {
       <span className="relative flex h-9 w-9 items-center justify-center">
         <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
           <defs>
-            <linearGradient id="cv-logo" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <linearGradient
+              id="cv-logo"
+              x1="4"
+              y1="4"
+              x2="36"
+              y2="36"
+              gradientUnits="userSpaceOnUse"
+            >
               <stop stopColor="#a78bfa" />
               <stop offset="1" stopColor="#22d3ee" />
             </linearGradient>
@@ -34,8 +41,8 @@ export function Logo({ showWordmark = true }: { showWordmark?: boolean }) {
       </span>
       {showWordmark ? (
         <span className="font-display text-[17px] font-semibold tracking-tight text-white">
-          Concept<span className="text-violet-300">Verse</span>
-          <span className="ml-1 rounded border border-cyan-400/30 bg-cyan-400/10 px-1 py-0.5 align-middle text-[9px] font-bold uppercase tracking-widest text-cyan-300">
+          Concept<span className="text-violet-300">Verse</span>{" "}
+          <span className="rounded border border-cyan-400/30 bg-cyan-400/10 px-1 py-0.5 align-middle text-[9px] font-bold uppercase tracking-widest text-cyan-300">
             AI
           </span>
         </span>

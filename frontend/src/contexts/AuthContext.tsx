@@ -37,7 +37,7 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<User>;
   register: (input: RegisterInput) => Promise<User>;
-  logout: () => void;
+  logout: () => Promise<void>;
   updateProfile: (input: ProfileInput) => Promise<User>;
 }
 
@@ -61,9 +61,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(() => readStoredUser());
   const [initializing, setInitializing] = useState(Boolean(getAccessToken()));
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    const access = getAccessToken();
+    const refresh = getRefreshToken();
+
+    // Local logout is immediate and always succeeds; server-side revocation is
+    // best-effort so a network outage cannot trap the learner in the app.
     clearSession();
     setUser(null);
+
+    if (!refresh) return;
+    try {
+      await api.post(
+        "/auth/logout/",
+        { refresh },
+        {
+          timeout: 8_000,
+          headers: access ? { Authorization: `Bearer ${access}` } : undefined,
+        },
+      );
+    } catch {
+      /* The refresh token will expire naturally if revocation is unreachable. */
+    }
   }, []);
 
   useEffect(() => {

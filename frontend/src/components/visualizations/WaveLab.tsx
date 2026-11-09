@@ -35,10 +35,7 @@ function WaveSurface({
     for (let index = 0; index < position.count; index += 1) {
       const x = position.getX(index);
       const y = position.getY(index);
-      position.setZ(
-        index,
-        amplitude * 0.72 * Math.sin(k * x - omega * time + y * 0.32),
-      );
+      position.setZ(index, amplitude * 0.72 * Math.sin(k * x - omega * time + y * 0.32));
     }
 
     position.needsUpdate = true;

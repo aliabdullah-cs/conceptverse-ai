@@ -1,12 +1,4 @@
-import {
-  ArrowRight,
-  Loader2,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  Wand2,
-  X,
-} from "lucide-react";
+import { ArrowRight, Loader2, Search, SlidersHorizontal, Sparkles, Wand2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { EmptyState } from "../components/ui/EmptyState";
@@ -56,10 +48,7 @@ export function ExplorePage() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      api.get<Topic[]>("/catalog/topics/"),
-      api.get<Subject[]>("/catalog/subjects/"),
-    ])
+    Promise.all([api.get<Topic[]>("/catalog/topics/"), api.get<Subject[]>("/catalog/subjects/")])
       .then(([topicResponse, subjectResponse]) => {
         if (cancelled) return;
         setTopics(topicResponse.data);
@@ -103,9 +92,7 @@ export function ExplorePage() {
 
   useEffect(() => {
     if (loading || !topicParam) return;
-    const match = topics.find(
-      (topic) => topic.title.toLowerCase() === topicParam.toLowerCase(),
-    );
+    const match = topics.find((topic) => topic.title.toLowerCase() === topicParam.toLowerCase());
     if (!match) return;
 
     if (!isAuthenticated) {
@@ -179,7 +166,11 @@ export function ExplorePage() {
         <div className="card p-8 text-center">
           <p className="text-sm font-semibold text-rose-300">Could not load the catalog</p>
           <p className="mt-2 text-sm text-mist-400">{error}</p>
-          <button type="button" onClick={() => window.location.reload()} className="btn-primary mt-5">
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="btn-primary mt-5"
+          >
             Reload page
           </button>
         </div>
@@ -250,9 +241,7 @@ export function ExplorePage() {
             <select
               id="difficulty-filter"
               value={difficultyFilter}
-              onChange={(event) =>
-                setDifficultyFilter(event.target.value as Difficulty | "all")
-              }
+              onChange={(event) => setDifficultyFilter(event.target.value as Difficulty | "all")}
               className="rounded-lg border border-white/10 bg-ink-900 px-3 py-2.5 text-xs text-white focus:border-violet-400/60 focus:outline-none"
             >
               {DIFFICULTIES.map((item) => (

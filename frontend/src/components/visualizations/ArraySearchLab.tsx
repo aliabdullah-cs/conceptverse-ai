@@ -29,7 +29,9 @@ function buildSteps(array: number[], target: number, algorithm: Algorithm): Sear
       const mid = Math.floor((low + high) / 2);
       comparisons += 1;
       const found = array[mid] === target;
-      const eliminated = array.map((_, index) => index).filter((index) => index < low || index > high);
+      const eliminated = array
+        .map((_, index) => index)
+        .filter((index) => index < low || index > high);
       steps.push({
         active: mid,
         low,
@@ -194,7 +196,10 @@ export function ArraySearchLab({ params, accent = "#8b7cf6" }: LabProps) {
           </LabButton>
           <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
             <StatLine label="Comparisons" value={String(step.comparisons)} />
-            <StatLine label="Active window" value={step.active === -1 ? "empty" : `${step.low}…${step.high}`} />
+            <StatLine
+              label="Active window"
+              value={step.active === -1 ? "empty" : `${step.low}…${step.high}`}
+            />
             <StatLine label="Array length" value={String(array.length)} />
           </div>
         </>
@@ -204,12 +209,18 @@ export function ArraySearchLab({ params, accent = "#8b7cf6" }: LabProps) {
       <LabCanvas camera={[0, 4.6, 11]} fov={42}>
         <group position={[0, -0.4, 0]}>
           {array.map((value, index) => {
-            const height = 0.7 + (value / highest) * 4.6;
+            const height = 0.7 + (value / highest) * 2.9;
             const x = (index - (array.length - 1) / 2) * 0.92;
             const isActive = step.active === index;
             const isEliminated = step.eliminated.includes(index);
             const isFound = isActive && step.found;
-            const color = isFound ? "#34d399" : isActive ? "#fbbf24" : isEliminated ? "#232636" : "#7c6cf0";
+            const color = isFound
+              ? "#34d399"
+              : isActive
+                ? "#fbbf24"
+                : isEliminated
+                  ? "#232636"
+                  : "#7c6cf0";
             return (
               <group key={`${index}-${value}`} position={[x, 0, 0]}>
                 <mesh position={[0, height / 2, 0]} castShadow>

@@ -47,7 +47,12 @@ function buildSteps(source: number[], algorithm: Algorithm): SortStep[] {
       const sorted = Array.from({ length: pass }, (_, index) => values.length - 1 - index);
       for (let index = 0; index < values.length - 1 - pass; index += 1) {
         comparisons += 1;
-        push([index, index + 1], null, sorted, `Compare ${values[index]} and ${values[index + 1]}.`);
+        push(
+          [index, index + 1],
+          null,
+          sorted,
+          `Compare ${values[index]} and ${values[index + 1]}.`,
+        );
         if (values[index] > values[index + 1]) {
           [values[index], values[index + 1]] = [values[index + 1], values[index]];
           swaps += 1;
@@ -61,11 +66,21 @@ function buildSteps(source: number[], algorithm: Algorithm): SortStep[] {
         }
       }
       if (!swappedThisPass) {
-        push(null, null, values.map((_, index) => index), "A full pass made no swaps, so the array is sorted.");
+        push(
+          null,
+          null,
+          values.map((_, index) => index),
+          "A full pass made no swaps, so the array is sorted.",
+        );
         return steps;
       }
     }
-    push(null, null, values.map((_, index) => index), "All passes complete. The array is sorted.");
+    push(
+      null,
+      null,
+      values.map((_, index) => index),
+      "All passes complete. The array is sorted.",
+    );
     return steps;
   }
 
@@ -106,12 +121,7 @@ function buildSteps(source: number[], algorithm: Algorithm): SortStep[] {
     let scan = index - 1;
     while (scan >= 0 && values[scan] > key) {
       comparisons += 1;
-      push(
-        [scan, scan + 1],
-        null,
-        sorted,
-        `Shift ${values[scan]} right to make room for ${key}.`,
-      );
+      push([scan, scan + 1], null, sorted, `Shift ${values[scan]} right to make room for ${key}.`);
       values[scan + 1] = values[scan];
       swaps += 1;
       push([scan, scan + 1], [scan, scan + 1], sorted, `Shifted ${values[scan]} one slot right.`);
@@ -121,7 +131,12 @@ function buildSteps(source: number[], algorithm: Algorithm): SortStep[] {
     sorted.push(index);
     push(null, null, sorted, `Insert ${key} at index ${scan + 1}.`);
   }
-  push(null, null, values.map((_, index) => index), "The sorted prefix now covers the array.");
+  push(
+    null,
+    null,
+    values.map((_, index) => index),
+    "The sorted prefix now covers the array.",
+  );
   return steps;
 }
 
@@ -213,7 +228,10 @@ export function SortingLab({ params, accent = "#38bdf8" }: LabProps) {
           <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
             <StatLine label="Comparisons" value={String(step.comparisons)} />
             <StatLine label="Swaps / shifts" value={String(step.swaps)} />
-            <StatLine label="Step" value={`${Math.min(stepIndex + 1, steps.length)} / ${steps.length}`} />
+            <StatLine
+              label="Step"
+              value={`${Math.min(stepIndex + 1, steps.length)} / ${steps.length}`}
+            />
           </div>
         </>
       }
@@ -222,7 +240,7 @@ export function SortingLab({ params, accent = "#38bdf8" }: LabProps) {
       <LabCanvas camera={[0, 4.8, 12]} fov={42}>
         <group position={[0, -0.3, 0]}>
           {step.values.map((value, index) => {
-            const height = 0.7 + (value / highest) * 4.8;
+            const height = 0.65 + (value / highest) * 2.9;
             const x = (index - (step.values.length - 1) / 2) * 0.94;
             const isSorted = step.sorted.includes(index);
             const isCompared = step.compared?.includes(index) ?? false;

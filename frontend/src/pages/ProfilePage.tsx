@@ -111,8 +111,8 @@ export function ProfilePage() {
   };
 
   const handleLogout = () => {
-    logout();
-    navigate("/");
+    void logout();
+    navigate("/login", { replace: true });
     notify("Signed out.", "info");
   };
 
@@ -141,7 +141,10 @@ export function ProfilePage() {
               </span>
               <div>
                 <p className="eyebrow">Identity</p>
-                <h2 id="identity-heading" className="mt-0.5 font-display text-xl font-semibold text-white">
+                <h2
+                  id="identity-heading"
+                  className="mt-0.5 font-display text-xl font-semibold text-white"
+                >
                   How you appear
                 </h2>
               </div>
@@ -243,7 +246,10 @@ export function ProfilePage() {
               </span>
               <div>
                 <p className="eyebrow">Appearance</p>
-                <h2 id="avatar-heading" className="mt-0.5 font-display text-xl font-semibold text-white">
+                <h2
+                  id="avatar-heading"
+                  className="mt-0.5 font-display text-xl font-semibold text-white"
+                >
                   Avatar colour
                 </h2>
               </div>
@@ -337,14 +343,20 @@ export function ProfilePage() {
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <CalendarDays className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mist-500" aria-hidden="true" />
+                <CalendarDays
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mist-500"
+                  aria-hidden="true"
+                />
                 <div>
                   <dt className="text-mist-500">Member since</dt>
                   <dd className="text-mist-200">{formatDate(user.date_joined)}</dd>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <UserRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mist-500" aria-hidden="true" />
+                <UserRound
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mist-500"
+                  aria-hidden="true"
+                />
                 <div>
                   <dt className="text-mist-500">Role</dt>
                   <dd className="text-mist-200">{ROLE_LABEL[user.role]}</dd>

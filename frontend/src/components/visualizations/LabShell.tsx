@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { FlaskConical, RotateCcw } from "lucide-react";
 import { cn } from "../../lib/utils";
 
@@ -28,7 +28,10 @@ export function LabShell({
 }) {
   return (
     <section
-      className={cn("overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-850/80", className)}
+      className={cn(
+        "overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-850/80",
+        className,
+      )}
       aria-label={`${title} interactive lab`}
     >
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-5">
@@ -52,7 +55,10 @@ export function LabShell({
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+            <span
+              className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"
+              aria-hidden="true"
+            />
             Free explore
           </span>
           {onReset ? (
@@ -110,8 +116,10 @@ export function ParamSlider({
   accent?: string;
   onChange: (value: number) => void;
 }) {
+  const inputId = useId();
+
   return (
-    <label className="block">
+    <label className="block" htmlFor={inputId}>
       <span className="mb-1 flex items-center justify-between text-[11px] font-medium text-mist-400">
         <span>{label}</span>
         <span className="font-mono text-mist-200">
@@ -120,6 +128,7 @@ export function ParamSlider({
         </span>
       </span>
       <input
+        id={inputId}
         type="range"
         min={min}
         max={max}
@@ -144,10 +153,13 @@ export function ParamSelect<T extends string>({
   options: Array<{ value: T; label: string }>;
   onChange: (value: T) => void;
 }) {
+  const inputId = useId();
+
   return (
-    <label className="block">
+    <label className="block" htmlFor={inputId}>
       <span className="mb-1 block text-[11px] font-medium text-mist-400">{label}</span>
       <select
+        id={inputId}
         value={value}
         onChange={(event) => onChange(event.target.value as T)}
         className="w-full rounded-lg border border-white/10 bg-ink-900 px-2.5 py-2 text-xs text-white focus:border-violet-400/60 focus:outline-none"
@@ -171,11 +183,17 @@ export function ParamToggle({
   checked: boolean;
   onChange: (value: boolean) => void;
 }) {
+  const inputId = useId();
+
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-3 text-[11px] font-medium text-mist-400">
+    <label
+      className="flex cursor-pointer items-center justify-between gap-3 text-[11px] font-medium text-mist-400"
+      htmlFor={inputId}
+    >
       <span>{label}</span>
       <span className="relative inline-flex">
         <input
+          id={inputId}
           type="checkbox"
           checked={checked}
           onChange={(event) => onChange(event.target.checked)}

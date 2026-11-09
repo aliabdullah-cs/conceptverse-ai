@@ -80,7 +80,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-violet-500 text-white shadow-glow hover:bg-violet-400 active:translate-y-px;
+    @apply btn bg-violet-600 text-white shadow-glow hover:bg-violet-700 active:translate-y-px;
   }
 
   .btn-secondary {

@@ -59,8 +59,7 @@ api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const original = error.config as
-      | (InternalAxiosRequestConfig & { _retried?: boolean })
-      | undefined;
+      (InternalAxiosRequestConfig & { _retried?: boolean }) | undefined;
     const status = error.response?.status;
     const isAuthEndpoint =
       original?.url?.includes("/auth/login/") ||
@@ -89,8 +88,7 @@ api.interceptors.response.use(
 export function getErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data as
-      | { detail?: string; errors?: Record<string, unknown> }
-      | undefined;
+      { detail?: string; errors?: Record<string, unknown> } | undefined;
     if (data?.detail) return data.detail;
     if (typeof error.message === "string" && error.message) {
       if (!error.response) {

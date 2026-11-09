@@ -205,9 +205,7 @@ export function RegisterPage() {
 
           <button
             type="submit"
-            disabled={
-              submitting || !displayName.trim() || !email || !password || !passwordConfirm
-            }
+            disabled={submitting || !displayName.trim() || !email || !password || !passwordConfirm}
             className="btn-primary w-full !py-2.5"
           >
             {submitting ? (
@@ -234,7 +232,10 @@ export function RegisterPage() {
 
       <div className="hidden animate-fade-up lg:block [animation-delay:100ms]">
         <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-cyan-500/10 via-ink-850 to-violet-600/15 p-8">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-grid opacity-40"
+            aria-hidden="true"
+          />
           <div className="relative">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[11px] font-semibold text-mist-200">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
@@ -267,8 +268,8 @@ export function RegisterPage() {
             <div className="mt-8 rounded-xl border border-white/[0.07] bg-gradient-to-r from-violet-500/10 to-cyan-500/10 p-4">
               <p className="text-xs leading-5 text-mist-300">
                 <span className="font-semibold text-white">Portfolio note:</span> the backend is
-                Django REST Framework with JWT auth, and every lab is a hand-built React
-                component — the AI only selects and parameterizes them.
+                Django REST Framework with JWT auth, and every lab is a hand-built React component —
+                the AI only selects and parameterizes them.
               </p>
             </div>
           </div>

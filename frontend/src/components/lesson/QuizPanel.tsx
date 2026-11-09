@@ -33,10 +33,9 @@ export function QuizPanel({
     if (!allAnswered || submitting) return;
     setSubmitting(true);
     try {
-      const response = await api.post<QuizSubmission>(
-        `/lessons/${lessonId}/quiz/submit/`,
-        { answers: questions.map((question) => answers[question.id]) },
-      );
+      const response = await api.post<QuizSubmission>(`/lessons/${lessonId}/quiz/submit/`, {
+        answers: questions.map((question) => answers[question.id]),
+      });
       setSubmission(response.data);
       onGraded?.(response.data.percent);
       notify(
@@ -92,7 +91,11 @@ export function QuizPanel({
                 {submission.score} / {submission.total} correct
               </p>
               <p className="mt-1 text-sm text-mist-400">{verdict}</p>
-              <button type="button" onClick={retake} className="btn-secondary mt-4 !px-3 !py-1.5 text-xs">
+              <button
+                type="button"
+                onClick={retake}
+                className="btn-secondary mt-4 !px-3 !py-1.5 text-xs"
+              >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Retake quiz
               </button>
@@ -107,11 +110,7 @@ export function QuizPanel({
               key={question.id}
               className={cn(
                 "panel p-4",
-                result
-                  ? result.is_correct
-                    ? "border-emerald-400/25"
-                    : "border-rose-400/25"
-                  : "",
+                result ? (result.is_correct ? "border-emerald-400/25" : "border-rose-400/25") : "",
               )}
             >
               <legend className="sr-only">Question {index + 1}</legend>
@@ -158,7 +157,10 @@ export function QuizPanel({
                       />
                       <span className="flex-1">{option}</span>
                       {result && isCorrectOption ? (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                        <CheckCircle2
+                          className="h-4 w-4 shrink-0 text-emerald-400"
+                          aria-hidden="true"
+                        />
                       ) : null}
                       {isWrongChoice ? (
                         <XCircle className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />

@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  LabShell,
-  ParamSlider,
-  ParamToggle,
-  StatLine,
-  type LabProps,
-} from "./LabShell";
+import { LabShell, ParamSlider, ParamToggle, StatLine, type LabProps } from "./LabShell";
 import { toBool, toInt } from "./labUtils";
 
 const CX = 155;
@@ -130,7 +124,14 @@ export function UnitCircleLab({ params, accent = "#a78bfa" }: LabProps) {
             stroke="rgba(255,255,255,0.18)"
           />
 
-          <circle cx={CX} cy={CY} r={RADIUS} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
+          <circle
+            cx={CX}
+            cy={CY}
+            r={RADIUS}
+            fill="none"
+            stroke="rgba(255,255,255,0.16)"
+            strokeWidth="1.5"
+          />
 
           {[30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330].map((value) => {
             const rad = (value * Math.PI) / 180;
@@ -171,20 +172,51 @@ export function UnitCircleLab({ params, accent = "#a78bfa" }: LabProps) {
 
           <circle cx={px} cy={py} r="6" fill="#fbbf24" stroke="#fff" strokeWidth="1.5" />
 
-          <text x={CX + 12} y={CY - 10} fill="#7c8199" fontSize="10" fontFamily="ui-monospace, monospace">
+          <text
+            x={CX + 12}
+            y={CY - 10}
+            fill="#7c8199"
+            fontSize="10"
+            fontFamily="ui-monospace, monospace"
+          >
             1
           </text>
-          <text x={CX + RADIUS + 8} y={CY + 16} fill="#7c8199" fontSize="10" fontFamily="ui-monospace, monospace">
+          <text
+            x={CX + RADIUS + 8}
+            y={CY + 16}
+            fill="#7c8199"
+            fontSize="10"
+            fontFamily="ui-monospace, monospace"
+          >
             (1, 0)
           </text>
-          <text x={(CX + px) / 2 - 14} y={(CY + py) / 2} fill="#22d3ee" fontSize="10" fontFamily="ui-monospace, monospace">
+          <text
+            x={(CX + px) / 2 - 14}
+            y={(CY + py) / 2}
+            fill="#22d3ee"
+            fontSize="10"
+            fontFamily="ui-monospace, monospace"
+          >
             sin
           </text>
-          <text x={(CX + px) / 2} y={CY + 15} fill="#a78bfa" fontSize="10" fontFamily="ui-monospace, monospace">
+          <text
+            x={(CX + px) / 2}
+            y={CY + 15}
+            fill="#a78bfa"
+            fontSize="10"
+            fontFamily="ui-monospace, monospace"
+          >
             cos
           </text>
 
-          <text x={CX} y={CY + RADIUS + 58} textAnchor="middle" fill="#c3c6d6" fontSize="12" fontFamily="ui-monospace, monospace">
+          <text
+            x={CX}
+            y={CY + RADIUS + 58}
+            textAnchor="middle"
+            fill="#c3c6d6"
+            fontSize="12"
+            fontFamily="ui-monospace, monospace"
+          >
             θ = {angle}°
           </text>
 
@@ -230,14 +262,40 @@ export function UnitCircleLab({ params, accent = "#a78bfa" }: LabProps) {
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
-              <circle cx={markerX} cy={markerY} r="5" fill="#22d3ee" stroke="#fff" strokeWidth="1.2" />
-              <text x={WAVE_LEFT} y={WAVE_BASELINE + WAVE_AMP + 26} fill="#7c8199" fontSize="9" fontFamily="ui-monospace, monospace">
+              <circle
+                cx={markerX}
+                cy={markerY}
+                r="5"
+                fill="#22d3ee"
+                stroke="#fff"
+                strokeWidth="1.2"
+              />
+              <text
+                x={WAVE_LEFT}
+                y={WAVE_BASELINE + WAVE_AMP + 26}
+                fill="#7c8199"
+                fontSize="9"
+                fontFamily="ui-monospace, monospace"
+              >
                 0°
               </text>
-              <text x={WAVE_LEFT + WAVE_WIDTH} y={WAVE_BASELINE + WAVE_AMP + 26} textAnchor="end" fill="#7c8199" fontSize="9" fontFamily="ui-monospace, monospace">
+              <text
+                x={WAVE_LEFT + WAVE_WIDTH}
+                y={WAVE_BASELINE + WAVE_AMP + 26}
+                textAnchor="end"
+                fill="#7c8199"
+                fontSize="9"
+                fontFamily="ui-monospace, monospace"
+              >
                 360°
               </text>
-              <text x={WAVE_LEFT} y={WAVE_BASELINE - WAVE_AMP - 14} fill="#7c8199" fontSize="10" fontFamily="ui-monospace, monospace">
+              <text
+                x={WAVE_LEFT}
+                y={WAVE_BASELINE - WAVE_AMP - 14}
+                fill="#7c8199"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+              >
                 y = sin θ
               </text>
             </g>

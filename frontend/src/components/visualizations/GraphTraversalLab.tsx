@@ -29,9 +29,7 @@ const EDGES: Array<[number, number]> = [
 ];
 
 const ADJACENCY: number[][] = LABELS.map((_, index) =>
-  EDGES.filter(([a, b]) => a === index || b === index).map(([a, b]) =>
-    a === index ? b : a,
-  ),
+  EDGES.filter(([a, b]) => a === index || b === index).map(([a, b]) => (a === index ? b : a)),
 );
 
 interface TraversalStep {
@@ -48,8 +46,7 @@ function buildSteps(start: number, algorithm: Algorithm): TraversalStep[] {
   const frontier: number[] = [start];
 
   while (frontier.length > 0) {
-    const current =
-      algorithm === "bfs" ? (frontier.shift() as number) : (frontier.pop() as number);
+    const current = algorithm === "bfs" ? (frontier.shift() as number) : (frontier.pop() as number);
     visited.push(current);
 
     const neighbors = ADJACENCY[current];
@@ -161,10 +158,7 @@ export function GraphTraversalLab({ params, accent = "#f472b6" }: LabProps) {
               label={algorithm === "bfs" ? "Queue size" : "Stack size"}
               value={String(step.frontier.length)}
             />
-            <StatLine
-              label="Order"
-              value={step.visited.map((index) => LABELS[index]).join(" ")}
-            />
+            <StatLine label="Order" value={step.visited.map((index) => LABELS[index]).join(" ")} />
           </div>
         </>
       }
@@ -209,9 +203,7 @@ export function GraphTraversalLab({ params, accent = "#f472b6" }: LabProps) {
                 />
               </mesh>
               <Html center distanceFactor={12} style={{ pointerEvents: "none" }}>
-                <span className="font-mono text-[11px] font-bold text-white">
-                  {LABELS[index]}
-                </span>
+                <span className="font-mono text-[11px] font-bold text-white">{LABELS[index]}</span>
               </Html>
             </group>
           );

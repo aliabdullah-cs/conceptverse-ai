@@ -156,8 +156,8 @@ export function LandingPage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-mist-400 sm:text-lg">
-              ConceptVerse turns abstract topics into structured lessons, interactive 3D labs, and
-              a tutor that checks what you actually understood.
+              ConceptVerse turns abstract topics into structured lessons, interactive 3D labs, and a
+              tutor that checks what you actually understood.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -165,7 +165,9 @@ export function LandingPage() {
                 to={isAuthenticated ? "/dashboard" : "/register"}
                 className="btn-primary !px-5 !py-3 text-sm"
               >
-                {isAuthenticated ? `Continue as ${user?.display_name.split(" ")[0]}` : "Start learning free"}
+                {isAuthenticated
+                  ? `Continue as ${user?.display_name.split(" ")[0]}`
+                  : "Start learning free"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/login?demo=1" className="btn-secondary !px-5 !py-3 text-sm">
@@ -252,12 +254,18 @@ export function LandingPage() {
                     <p className="mt-0.5 font-mono text-xs text-violet-200">2 … 9</p>
                   </div>
                   <div className="rounded-lg border border-amber-400/20 bg-amber-500/10 p-2.5">
-                    <p className="text-[9px] uppercase tracking-widest text-amber-300/80">Compare</p>
+                    <p className="text-[9px] uppercase tracking-widest text-amber-300/80">
+                      Compare
+                    </p>
                     <p className="mt-0.5 font-mono text-xs text-amber-200">44 = 44</p>
                   </div>
                   <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/10 p-2.5">
-                    <p className="text-[9px] uppercase tracking-widest text-emerald-300/80">Result</p>
-                    <p className="mt-0.5 text-xs font-semibold text-emerald-200">Found · O(log n)</p>
+                    <p className="text-[9px] uppercase tracking-widest text-emerald-300/80">
+                      Result
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-emerald-200">
+                      Found · O(log n)
+                    </p>
                   </div>
                 </div>
               </div>
@@ -380,7 +388,10 @@ export function LandingPage() {
             {STEPS.map((step, index) => {
               const Icon = step.icon;
               return (
-                <div key={step.title} className="relative rounded-2xl border border-white/[0.07] bg-ink-850/60 p-5">
+                <div
+                  key={step.title}
+                  className="relative rounded-2xl border border-white/[0.07] bg-ink-850/60 p-5"
+                >
                   <div className="flex items-center justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -407,8 +418,8 @@ export function LandingPage() {
               <p className="eyebrow">Start here</p>
               <h2 className="section-title mt-2">Featured launch lessons.</h2>
               <p className="mt-3 text-sm leading-6 text-mist-400">
-                These are the topics the demo account already has prepared — open one and the lab
-                is ready to play with.
+                These are the topics the demo account already has prepared — open one and the lab is
+                ready to play with.
               </p>
             </div>
             <Link to="/explore" className="btn-ghost text-xs">
@@ -443,7 +454,10 @@ export function LandingPage() {
                 </p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-violet-300">
                   Open lesson
-                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </Link>
             ))}
@@ -462,7 +476,10 @@ export function LandingPage() {
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div key={feature.title} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+                <div
+                  key={feature.title}
+                  className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5"
+                >
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-500/10 text-cyan-300">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -479,7 +496,10 @@ export function LandingPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-violet-600/20 via-ink-850 to-cyan-500/10 px-6 py-12 text-center sm:px-12">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-grid opacity-30"
+            aria-hidden="true"
+          />
           <div className="relative">
             <p className="eyebrow">Your next topic</p>
             <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">

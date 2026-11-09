@@ -1,4 +1,4 @@
-import { Bookmark, Compass, Loader2, Search, Sparkles, X } from "lucide-react";
+import { Bookmark, ChevronDown, Compass, Loader2, Search, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LessonCard } from "../components/lesson/LessonCard";
@@ -8,7 +8,9 @@ import { useToast } from "../contexts/ToastContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api, getErrorMessage } from "../lib/api";
 import { cn } from "../lib/utils";
-import type { LessonListItem } from "../types";
+import type { LessonListItem, Paginated } from "../types";
+
+const PAGE_SIZE = 12;
 
 interface SubjectFacet {
   slug: string;
@@ -22,7 +24,11 @@ export function LibraryPage() {
   const { notify } = useToast();
 
   const [lessons, setLessons] = useState<LessonListItem[]>([]);
+  const [count, setCount] = useState(0);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("all");
@@ -32,16 +38,37 @@ export function LibraryPage() {
     setLoading(true);
     setError("");
     try {
-      const response = await api.get<LessonListItem[]>("/lessons/", {
-        params: { saved: true },
+      const response = await api.get<Paginated<LessonListItem>>("/lessons/", {
+        params: { saved: true, page_size: PAGE_SIZE, page: 1 },
       });
-      setLessons(response.data);
+      setLessons(response.data.results);
+      setCount(response.data.count);
+      setPage(1);
+      setHasMore(Boolean(response.data.next));
     } catch (caught) {
       setError(getErrorMessage(caught));
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const loadMore = async () => {
+    if (!hasMore || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const nextPage = page + 1;
+      const response = await api.get<Paginated<LessonListItem>>("/lessons/", {
+        params: { saved: true, page_size: PAGE_SIZE, page: nextPage },
+      });
+      setLessons((current) => [...current, ...response.data.results]);
+      setPage(nextPage);
+      setHasMore(Boolean(response.data.next));
+    } catch (caught) {
+      notify(getErrorMessage(caught), "error");
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   useEffect(() => {
     void load();
@@ -93,6 +120,7 @@ export function LibraryPage() {
       const response = await api.post<{ saved: boolean }>(`/lessons/${lesson.id}/save/`);
       if (!response.data.saved) {
         setLessons((current) => current.filter((item) => item.id !== lesson.id));
+        setCount((current) => Math.max(0, current - 1));
         notify(`Removed “${lesson.title}” from your library.`, "success");
       }
     } catch (caught) {
@@ -127,8 +155,8 @@ export function LibraryPage() {
             Lessons worth keeping
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-mist-400">
-            Every lesson you save stays linked to its lab, quiz history, and tutor conversation. Save
-            a topic now and come back to it without generating it again.
+            Every lesson you save stays linked to its lab, quiz history, and tutor conversation.
+            Save a topic now and come back to it without generating it again.
           </p>
         </div>
         <Link to="/explore" className="btn-primary shrink-0 !px-4 !py-2.5 text-sm">
@@ -137,7 +165,7 @@ export function LibraryPage() {
         </Link>
       </header>
 
-      {lessons.length === 0 ? (
+      {count === 0 ? (
         <div className="mt-8">
           <EmptyState
             icon={Bookmark}
@@ -158,7 +186,7 @@ export function LibraryPage() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mist-500">
                 Saved
               </p>
-              <p className="mt-1 font-display text-2xl font-semibold text-white">{lessons.length}</p>
+              <p className="mt-1 font-display text-2xl font-semibold text-white">{count}</p>
             </div>
             <div className="card px-4 py-3">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mist-500">
@@ -214,7 +242,7 @@ export function LibraryPage() {
                 className={cn("chip", subjectFilter === "all" && "chip-active")}
               >
                 All subjects
-                <span className="font-mono text-[9px] opacity-70">{lessons.length}</span>
+                <span className="font-mono text-[9px] opacity-70">{count}</span>
               </button>
               {subjects.map((subject) => (
                 <button
@@ -238,7 +266,8 @@ export function LibraryPage() {
           <div className="mt-6 flex items-center justify-between gap-3">
             <p className="text-xs text-mist-500" aria-live="polite">
               Showing <span className="font-semibold text-mist-200">{filtered.length}</span> of{" "}
-              {lessons.length} saved
+              {count} saved
+              {hasMore ? <span className="text-mist-600"> · {lessons.length} loaded</span> : null}
             </p>
             {removingId !== null ? (
               <span className="inline-flex items-center gap-1.5 text-[11px] text-mist-500">
@@ -275,6 +304,27 @@ export function LibraryPage() {
               ))}
             </div>
           )}
+
+          {hasMore ? (
+            <div className="mt-6 flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void loadMore()}
+                disabled={loadingMore}
+                className="btn-secondary"
+              >
+                {loadingMore ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                )}
+                {loadingMore ? "Loading more…" : "Load more saved lessons"}
+              </button>
+              <p className="text-[11px] text-mist-500">
+                {lessons.length} of {count} loaded
+              </p>
+            </div>
+          ) : null}
         </>
       )}
     </div>

@@ -33,10 +33,7 @@ export function LessonCard({
 }) {
   return (
     <article
-      className={cn(
-        "card card-hover group relative flex flex-col overflow-hidden p-5",
-        className,
-      )}
+      className={cn("card card-hover group relative flex flex-col overflow-hidden p-5", className)}
     >
       <Link
         to={`/lessons/${lesson.id}`}
@@ -60,9 +57,7 @@ export function LessonCard({
         <h3 className="font-display text-lg font-semibold leading-snug text-white transition group-hover:text-violet-200">
           {lesson.title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-mist-400">
-          {lesson.summary}
-        </p>
+        <p className="mt-2 line-clamp-2 text-sm leading-6 text-mist-400">{lesson.summary}</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-mist-500">
           <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.03] px-2 py-0.5">

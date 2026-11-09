@@ -202,12 +202,22 @@ export function ProjectileLab({ params, accent = "#fb7185" }: LabProps) {
             <meshBasicMaterial color="#22d3ee" transparent opacity={0.85} />
           </mesh>
 
-          <Html center position={[launch[0], 0.85, 0]} distanceFactor={13} style={{ pointerEvents: "none" }}>
+          <Html
+            center
+            position={[launch[0], 0.85, 0]}
+            distanceFactor={13}
+            style={{ pointerEvents: "none" }}
+          >
             <span className="font-mono text-[8px] font-bold uppercase tracking-widest text-amber-300">
               launch
             </span>
           </Html>
-          <Html center position={[landing[0], 0.85, 0]} distanceFactor={13} style={{ pointerEvents: "none" }}>
+          <Html
+            center
+            position={[landing[0], 0.85, 0]}
+            distanceFactor={13}
+            style={{ pointerEvents: "none" }}
+          >
             <span className="font-mono text-[8px] font-bold uppercase tracking-widest text-cyan-300">
               {physics.range.toFixed(0)} m
             </span>

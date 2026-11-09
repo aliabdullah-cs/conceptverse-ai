@@ -41,12 +41,8 @@ export function TopicCard({
         </span>
       </div>
 
-      <h3 className="font-display text-lg font-semibold leading-snug text-white">
-        {topic.title}
-      </h3>
-      <p className="mt-2 line-clamp-3 text-sm leading-6 text-mist-400">
-        {topic.description}
-      </p>
+      <h3 className="font-display text-lg font-semibold leading-snug text-white">{topic.title}</h3>
+      <p className="mt-2 line-clamp-3 text-sm leading-6 text-mist-400">{topic.description}</p>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {topic.tags.slice(0, 3).map((tag) => (

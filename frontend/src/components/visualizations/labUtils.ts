@@ -25,12 +25,6 @@ export function toIntArray(value: unknown, fallback: number[]): number[] {
   return numbers.length ? numbers : [...fallback];
 }
 
-export function toEnum<T extends string>(
-  value: unknown,
-  values: readonly T[],
-  fallback: T,
-): T {
-  return typeof value === "string" && values.includes(value as T)
-    ? (value as T)
-    : fallback;
+export function toEnum<T extends string>(value: unknown, values: readonly T[], fallback: T): T {
+  return typeof value === "string" && values.includes(value as T) ? (value as T) : fallback;
 }

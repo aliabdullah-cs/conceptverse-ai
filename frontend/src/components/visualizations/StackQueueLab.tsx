@@ -11,12 +11,8 @@ const INITIAL_STACK = [14, 23, 38];
 const INITIAL_QUEUE = [11, 24, 38, 52];
 
 export function StackQueueLab({ params, accent = "#fb923c" }: LabProps) {
-  const [mode, setMode] = useState<Mode>(
-    toEnum(params.mode, ["stack", "queue"] as const, "stack"),
-  );
-  const [items, setItems] = useState<number[]>(
-    mode === "stack" ? INITIAL_STACK : INITIAL_QUEUE,
-  );
+  const [mode, setMode] = useState<Mode>(toEnum(params.mode, ["stack", "queue"] as const, "stack"));
+  const [items, setItems] = useState<number[]>(mode === "stack" ? INITIAL_STACK : INITIAL_QUEUE);
   const [nextValue, setNextValue] = useState(67);
   const [message, setMessage] = useState(
     mode === "stack"
@@ -52,9 +48,7 @@ export function StackQueueLab({ params, accent = "#fb923c" }: LabProps) {
   const remove = () => {
     if (empty) return;
     const removed = mode === "stack" ? items[size - 1] : items[0];
-    setItems((current) =>
-      mode === "stack" ? current.slice(0, -1) : current.slice(1),
-    );
+    setItems((current) => (mode === "stack" ? current.slice(0, -1) : current.slice(1)));
     setMessage(
       mode === "stack"
         ? `Pop ${removed} from the top. The item below becomes the new top.`
@@ -159,9 +153,7 @@ export function StackQueueLab({ params, accent = "#fb923c" }: LabProps) {
                     />
                   </mesh>
                   <Html center distanceFactor={11} style={{ pointerEvents: "none" }}>
-                    <span className="font-mono text-[11px] font-bold text-white">
-                      {value}
-                    </span>
+                    <span className="font-mono text-[11px] font-bold text-white">{value}</span>
                   </Html>
                   {isTop ? (
                     <Html
@@ -205,9 +197,7 @@ export function StackQueueLab({ params, accent = "#fb923c" }: LabProps) {
                     />
                   </mesh>
                   <Html center distanceFactor={11} style={{ pointerEvents: "none" }}>
-                    <span className="font-mono text-[11px] font-bold text-white">
-                      {value}
-                    </span>
+                    <span className="font-mono text-[11px] font-bold text-white">{value}</span>
                   </Html>
                   {isFront ? (
                     <Html

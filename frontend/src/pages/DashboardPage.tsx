@@ -19,7 +19,7 @@ import { useAuth } from "../contexts/AuthContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api, getErrorMessage } from "../lib/api";
 import { relativeDate } from "../lib/utils";
-import type { LessonListItem, ProgressSummary } from "../types";
+import type { LessonListItem, Paginated, ProgressSummary } from "../types";
 
 function greeting(): string {
   const hour = new Date().getHours();
@@ -42,10 +42,12 @@ export function DashboardPage() {
     try {
       const [progressResponse, lessonsResponse] = await Promise.all([
         api.get<ProgressSummary>("/progress/"),
-        api.get<LessonListItem[]>("/lessons/"),
+        api.get<Paginated<LessonListItem>>("/lessons/", {
+          params: { page_size: 6 },
+        }),
       ]);
       setProgress(progressResponse.data);
-      setLessons(lessonsResponse.data.slice(0, 6));
+      setLessons(lessonsResponse.data.results);
     } catch (caught) {
       setError(getErrorMessage(caught));
     } finally {
@@ -141,7 +143,10 @@ export function DashboardPage() {
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <p className="eyebrow">Pick up where you left off</p>
-                <h2 id="continue-heading" className="mt-1 font-display text-2xl font-semibold text-white">
+                <h2
+                  id="continue-heading"
+                  className="mt-1 font-display text-2xl font-semibold text-white"
+                >
                   Continue learning
                 </h2>
               </div>
@@ -176,7 +181,10 @@ export function DashboardPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="eyebrow">Momentum</p>
-                <h2 id="weekly-heading" className="mt-1 font-display text-lg font-semibold text-white">
+                <h2
+                  id="weekly-heading"
+                  className="mt-1 font-display text-lg font-semibold text-white"
+                >
                   Last 7 days
                 </h2>
               </div>

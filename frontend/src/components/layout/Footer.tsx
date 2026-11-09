@@ -8,8 +8,8 @@ export function Footer() {
         <div className="space-y-3">
           <Logo />
           <p className="max-w-sm text-sm leading-6 text-mist-500">
-            Interactive AI lessons for computer science, mathematics, and physics.
-            Built as a portfolio MVP with Django REST Framework and React.
+            Interactive AI lessons for computer science, mathematics, and physics. Built as a
+            portfolio MVP with Django REST Framework and React.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
@@ -18,9 +18,21 @@ export function Footer() {
               Learn
             </p>
             <ul className="space-y-1.5 text-mist-400">
-              <li><Link to="/explore" className="hover:text-white">Explore</Link></li>
-              <li><Link to="/dashboard" className="hover:text-white">Dashboard</Link></li>
-              <li><Link to="/library" className="hover:text-white">Library</Link></li>
+              <li>
+                <Link to="/explore" className="hover:text-white">
+                  Explore
+                </Link>
+              </li>
+              <li>
+                <Link to="/dashboard" className="hover:text-white">
+                  Dashboard
+                </Link>
+              </li>
+              <li>
+                <Link to="/library" className="hover:text-white">
+                  Library
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -28,9 +40,21 @@ export function Footer() {
               Account
             </p>
             <ul className="space-y-1.5 text-mist-400">
-              <li><Link to="/login" className="hover:text-white">Log in</Link></li>
-              <li><Link to="/register" className="hover:text-white">Create account</Link></li>
-              <li><Link to="/profile" className="hover:text-white">Profile</Link></li>
+              <li>
+                <Link to="/login" className="hover:text-white">
+                  Log in
+                </Link>
+              </li>
+              <li>
+                <Link to="/register" className="hover:text-white">
+                  Create account
+                </Link>
+              </li>
+              <li>
+                <Link to="/profile" className="hover:text-white">
+                  Profile
+                </Link>
+              </li>
             </ul>
           </div>
           <div>

@@ -64,7 +64,9 @@ export function FunctionGraphLab({ params, accent = "#22d3ee" }: LabProps) {
       }
       const px = toX(x);
       const py = toY(y);
-      current += current ? ` L ${px.toFixed(1)} ${py.toFixed(1)}` : `M ${px.toFixed(1)} ${py.toFixed(1)}`;
+      current += current
+        ? ` L ${px.toFixed(1)} ${py.toFixed(1)}`
+        : `M ${px.toFixed(1)} ${py.toFixed(1)}`;
     }
     if (current) paths.push(current);
     return paths;
@@ -79,7 +81,9 @@ export function FunctionGraphLab({ params, accent = "#22d3ee" }: LabProps) {
   }, []);
 
   const reset = () => {
-    setKind(toEnum(params.kind, ["quadratic", "sine", "cubic", "exponential"] as const, "quadratic"));
+    setKind(
+      toEnum(params.kind, ["quadratic", "sine", "cubic", "exponential"] as const, "quadratic"),
+    );
     setA(toFloat(params.a, 1));
     setB(toFloat(params.b, 0));
     setC(toFloat(params.c, -4));
@@ -120,9 +124,33 @@ export function FunctionGraphLab({ params, accent = "#22d3ee" }: LabProps) {
               { value: "exponential", label: "Exponential" },
             ]}
           />
-          <ParamSlider label="a" value={a} min={-5} max={5} step={0.1} accent={accent} onChange={setA} />
-          <ParamSlider label="b" value={b} min={-5} max={5} step={0.1} accent={accent} onChange={setB} />
-          <ParamSlider label="c" value={c} min={-5} max={5} step={0.1} accent={accent} onChange={setC} />
+          <ParamSlider
+            label="a"
+            value={a}
+            min={-5}
+            max={5}
+            step={0.1}
+            accent={accent}
+            onChange={setA}
+          />
+          <ParamSlider
+            label="b"
+            value={b}
+            min={-5}
+            max={5}
+            step={0.1}
+            accent={accent}
+            onChange={setB}
+          />
+          <ParamSlider
+            label="c"
+            value={c}
+            min={-5}
+            max={5}
+            step={0.1}
+            accent={accent}
+            onChange={setC}
+          />
           <div className="space-y-1.5 border-t border-white/[0.06] pt-3">
             <StatLine label="f(0)" value={fmt(atZero)} />
             <StatLine label="f(2)" value={Number.isFinite(atTwo) ? fmt(atTwo) : "undefined"} />

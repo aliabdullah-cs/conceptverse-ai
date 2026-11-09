@@ -215,7 +215,10 @@ export function ProgressPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="eyebrow">Momentum</p>
-                    <h2 id="activity-heading" className="mt-1 font-display text-xl font-semibold text-white">
+                    <h2
+                      id="activity-heading"
+                      className="mt-1 font-display text-xl font-semibold text-white"
+                    >
                       Last seven days
                     </h2>
                   </div>
@@ -242,7 +245,10 @@ export function ProgressPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="eyebrow">Balance</p>
-                    <h2 id="subjects-heading" className="mt-1 font-display text-xl font-semibold text-white">
+                    <h2
+                      id="subjects-heading"
+                      className="mt-1 font-display text-xl font-semibold text-white"
+                    >
                       Subject breakdown
                     </h2>
                   </div>
@@ -289,11 +295,17 @@ export function ProgressPage() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="eyebrow">Timeline</p>
-                    <h2 id="recent-heading" className="mt-1 font-display text-xl font-semibold text-white">
+                    <h2
+                      id="recent-heading"
+                      className="mt-1 font-display text-xl font-semibold text-white"
+                    >
                       Recent activity
                     </h2>
                   </div>
-                  <Link to="/library" className="text-[11px] text-violet-300 transition hover:text-violet-200">
+                  <Link
+                    to="/library"
+                    className="text-[11px] text-violet-300 transition hover:text-violet-200"
+                  >
                     Open library
                   </Link>
                 </div>
@@ -329,7 +341,10 @@ export function ProgressPage() {
                         >
                           {activity.score === null ? "opened" : `${activity.score}%`}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-mist-600" aria-hidden="true" />
+                        <ArrowRight
+                          className="h-3.5 w-3.5 shrink-0 text-mist-600"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </li>
                   ))}
@@ -349,7 +364,10 @@ export function ProgressPage() {
                   />
                   <div>
                     <p className="eyebrow">Milestones</p>
-                    <h2 id="milestones-heading" className="mt-1 font-display text-lg font-semibold text-white">
+                    <h2
+                      id="milestones-heading"
+                      className="mt-1 font-display text-lg font-semibold text-white"
+                    >
                       {completed} of {milestones.length} reached
                     </h2>
                     <p className="mt-0.5 text-[11px] text-mist-500">
@@ -367,7 +385,10 @@ export function ProgressPage() {
                           aria-hidden="true"
                         />
                       ) : (
-                        <Circle className="mt-0.5 h-4 w-4 shrink-0 text-mist-600" aria-hidden="true" />
+                        <Circle
+                          className="mt-0.5 h-4 w-4 shrink-0 text-mist-600"
+                          aria-hidden="true"
+                        />
                       )}
                       <div>
                         <p

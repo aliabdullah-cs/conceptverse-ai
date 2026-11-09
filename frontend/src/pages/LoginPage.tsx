@@ -239,7 +239,10 @@ export function LoginPage() {
 
       <div className="hidden animate-fade-up lg:block [animation-delay:100ms]">
         <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-violet-600/15 via-ink-850 to-cyan-500/10 p-8">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-grid opacity-40"
+            aria-hidden="true"
+          />
           <div className="relative">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[11px] font-semibold text-mist-200">
               <Sparkles className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
@@ -256,7 +259,10 @@ export function LoginPage() {
             <ul className="mt-8 space-y-3">
               {BENEFITS.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-2.5 text-sm text-mist-300">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
                   {benefit}
                 </li>
               ))}

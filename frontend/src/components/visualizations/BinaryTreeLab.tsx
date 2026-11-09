@@ -291,9 +291,7 @@ export function BinaryTreeLab({ params, accent = "#34d399" }: LabProps) {
                   />
                 </mesh>
                 <Html center distanceFactor={12} style={{ pointerEvents: "none" }}>
-                  <span className="font-mono text-[10px] font-bold text-white">
-                    {node.value}
-                  </span>
+                  <span className="font-mono text-[10px] font-bold text-white">{node.value}</span>
                 </Html>
               </group>
             );

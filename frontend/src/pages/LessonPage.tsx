@@ -21,7 +21,7 @@ import { TutorPanel } from "../components/lesson/TutorPanel";
 import { Badge } from "../components/ui/Badge";
 import { RichText } from "../components/ui/RichText";
 import { PageLoader } from "../components/ui/Spinner";
-import { VisualizationRenderer } from "../components/visualizations/VisualizationRenderer";
+import { LazyVisualization } from "../components/visualizations/LazyVisualization";
 import { useToast } from "../contexts/ToastContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api, getErrorMessage } from "../lib/api";
@@ -180,7 +180,10 @@ export function LessonPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <nav className="flex flex-wrap items-center gap-2 text-xs text-mist-500" aria-label="Breadcrumb">
+      <nav
+        className="flex flex-wrap items-center gap-2 text-xs text-mist-500"
+        aria-label="Breadcrumb"
+      >
         <Link
           to="/explore"
           className="inline-flex items-center gap-1.5 transition hover:text-mist-200"
@@ -232,7 +235,11 @@ export function LessonPage() {
             onClick={() => void toggleSave()}
             disabled={saving}
             aria-pressed={lesson.saved}
-            className={lesson.saved ? "btn-secondary !px-4 !py-2.5 text-sm" : "btn-primary !px-4 !py-2.5 text-sm"}
+            className={
+              lesson.saved
+                ? "btn-secondary !px-4 !py-2.5 text-sm"
+                : "btn-primary !px-4 !py-2.5 text-sm"
+            }
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -259,7 +266,10 @@ export function LessonPage() {
               </span>
               <div>
                 <p className="eyebrow">By the end</p>
-                <h2 id="objectives-heading" className="mt-0.5 font-display text-xl font-semibold text-white">
+                <h2
+                  id="objectives-heading"
+                  className="mt-0.5 font-display text-xl font-semibold text-white"
+                >
                   What you&apos;ll be able to do
                 </h2>
               </div>
@@ -271,7 +281,10 @@ export function LessonPage() {
                     key={objective}
                     className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 text-sm leading-6 text-mist-300"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                      aria-hidden="true"
+                    />
                     <span>{objective}</span>
                   </li>
                 ))}
@@ -287,9 +300,12 @@ export function LessonPage() {
             <h2 id="lab-heading" className="sr-only">
               Interactive lab
             </h2>
-            <VisualizationRenderer visualization={lesson.visualization} />
+            <LazyVisualization visualization={lesson.visualization} />
             <p className="mt-2.5 flex items-start gap-2 px-1 text-xs leading-5 text-mist-500">
-              <FlaskConical className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-300" aria-hidden="true" />
+              <FlaskConical
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-300"
+                aria-hidden="true"
+              />
               <span>
                 {lesson.visualization.caption || lesson.visualization_caption}
                 <span className="ml-1 text-mist-600">
@@ -330,7 +346,10 @@ export function LessonPage() {
                   </p>
                   <ul className="mt-2.5 space-y-2">
                     {section.key_points.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-sm leading-6 text-mist-300">
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-sm leading-6 text-mist-300"
+                      >
                         <span
                           className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-300"
                           aria-hidden="true"
@@ -403,7 +422,10 @@ export function LessonPage() {
               <ul className="mt-2.5 space-y-1.5">
                 {lesson.prerequisites.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-xs leading-5 text-mist-400">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-400" aria-hidden="true" />
+                    <span
+                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-violet-400"
+                      aria-hidden="true"
+                    />
                     {item}
                   </li>
                 ))}

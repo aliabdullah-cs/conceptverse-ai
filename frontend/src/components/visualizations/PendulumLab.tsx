@@ -54,7 +54,16 @@ function PendulumScene({
         <meshStandardMaterial color="#9da2b8" metalness={0.7} roughness={0.25} />
       </mesh>
 
-      <Line points={arcPoints} color={accent} lineWidth={1} transparent opacity={0.18} dashed dashSize={0.12} gapSize={0.12} />
+      <Line
+        points={arcPoints}
+        color={accent}
+        lineWidth={1}
+        transparent
+        opacity={0.18}
+        dashed
+        dashSize={0.12}
+        gapSize={0.12}
+      />
       <Line
         points={[
           [0, 0, 0],

@@ -53,8 +53,8 @@ export function Navbar() {
   }, [menuOpen]);
 
   const handleLogout = () => {
-    logout();
-    navigate("/");
+    void logout();
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -184,32 +184,32 @@ export function Navbar() {
       {mobileOpen ? (
         <div id="mobile-nav" className="border-t border-white/[0.06] bg-ink-950/95 lg:hidden">
           <nav className="mx-auto grid max-w-7xl gap-1 px-4 py-3" aria-label="Mobile">
-            {isAuthenticated
-              ? APP_LINKS.map(({ to, label, icon: Icon }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    className={({ isActive }) =>
-                      cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium",
-                        isActive ? "bg-white/[0.07] text-white" : "text-mist-300",
-                      )
-                    }
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    {label}
-                  </NavLink>
-                ))
-              : (
-                  <>
-                    <Link to="/explore" className="rounded-lg px-3 py-2.5 text-sm text-mist-300">
-                      Explore topics
-                    </Link>
-                    <Link to="/login" className="rounded-lg px-3 py-2.5 text-sm text-mist-300">
-                      Log in
-                    </Link>
-                  </>
-                )}
+            {isAuthenticated ? (
+              APP_LINKS.map(({ to, label, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    cn(
+                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium",
+                      isActive ? "bg-white/[0.07] text-white" : "text-mist-300",
+                    )
+                  }
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {label}
+                </NavLink>
+              ))
+            ) : (
+              <>
+                <Link to="/explore" className="rounded-lg px-3 py-2.5 text-sm text-mist-300">
+                  Explore topics
+                </Link>
+                <Link to="/login" className="rounded-lg px-3 py-2.5 text-sm text-mist-300">
+                  Log in
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       ) : null}

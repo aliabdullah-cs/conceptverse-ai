@@ -32,9 +32,7 @@ export function StatCard({
         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mist-500">
           {label}
         </p>
-        <p className="mt-1 font-display text-2xl font-semibold leading-none text-white">
-          {value}
-        </p>
+        <p className="mt-1 font-display text-2xl font-semibold leading-none text-white">{value}</p>
         {hint ? <p className="mt-1.5 text-[11px] leading-4 text-mist-500">{hint}</p> : null}
       </div>
     </div>
