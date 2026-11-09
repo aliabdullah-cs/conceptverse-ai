@@ -1,32 +1,40 @@
-import { Component, type ComponentType, type ReactNode } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  type ComponentType,
+  type LazyExoticComponent,
+  type ReactNode,
+} from "react";
 import { TriangleAlert } from "lucide-react";
 import type { VisualizationSpec } from "../../types";
-import { ArraySearchLab } from "./ArraySearchLab";
-import { BinaryTreeLab } from "./BinaryTreeLab";
-import { FunctionGraphLab } from "./FunctionGraphLab";
-import { GraphTraversalLab } from "./GraphTraversalLab";
-import { LinkedListLab } from "./LinkedListLab";
-import { PendulumLab } from "./PendulumLab";
-import { ProjectileLab } from "./ProjectileLab";
-import { SortingLab } from "./SortingLab";
-import { StackQueueLab } from "./StackQueueLab";
-import { UnitCircleLab } from "./UnitCircleLab";
-import { WaveLab } from "./WaveLab";
 import type { LabProps } from "./LabShell";
+import { LabSkeleton } from "./LabSkeleton";
 
-const REGISTRY: Record<string, ComponentType<LabProps>> = {
-  "array-search": ArraySearchLab,
-  sorting: SortingLab,
-  "binary-tree": BinaryTreeLab,
-  "graph-traversal": GraphTraversalLab,
-  "linked-list": LinkedListLab,
-  "stack-queue": StackQueueLab,
-  "function-graph": FunctionGraphLab,
-  "unit-circle": UnitCircleLab,
-  projectile: ProjectileLab,
-  pendulum: PendulumLab,
-  wave: WaveLab,
-};
+const LAB_LOADERS = {
+  "array-search": () =>
+    import("./ArraySearchLab").then((module) => ({ default: module.ArraySearchLab })),
+  sorting: () => import("./SortingLab").then((module) => ({ default: module.SortingLab })),
+  "binary-tree": () =>
+    import("./BinaryTreeLab").then((module) => ({ default: module.BinaryTreeLab })),
+  "graph-traversal": () =>
+    import("./GraphTraversalLab").then((module) => ({ default: module.GraphTraversalLab })),
+  "linked-list": () =>
+    import("./LinkedListLab").then((module) => ({ default: module.LinkedListLab })),
+  "stack-queue": () =>
+    import("./StackQueueLab").then((module) => ({ default: module.StackQueueLab })),
+  "function-graph": () =>
+    import("./FunctionGraphLab").then((module) => ({ default: module.FunctionGraphLab })),
+  "unit-circle": () =>
+    import("./UnitCircleLab").then((module) => ({ default: module.UnitCircleLab })),
+  projectile: () => import("./ProjectileLab").then((module) => ({ default: module.ProjectileLab })),
+  pendulum: () => import("./PendulumLab").then((module) => ({ default: module.PendulumLab })),
+  wave: () => import("./WaveLab").then((module) => ({ default: module.WaveLab })),
+} satisfies Record<string, () => Promise<{ default: ComponentType<LabProps> }>>;
+
+const LABS = Object.fromEntries(
+  Object.entries(LAB_LOADERS).map(([key, loader]) => [key, lazy(loader)]),
+) as Record<string, LazyExoticComponent<ComponentType<LabProps>>>;
 
 function LabFallback({ caption }: { caption?: string }) {
   return (
@@ -66,19 +74,17 @@ class LabErrorBoundary extends Component<
   }
 }
 
-export function VisualizationRenderer({
-  visualization,
-}: {
-  visualization: VisualizationSpec;
-}) {
-  const Lab = REGISTRY[visualization.key];
+export function VisualizationRenderer({ visualization }: { visualization: VisualizationSpec }) {
+  const Lab = LABS[visualization.key];
   if (!Lab) {
     return <LabFallback caption={visualization.caption} />;
   }
 
   return (
     <LabErrorBoundary caption={visualization.caption}>
-      <Lab params={visualization.params ?? {}} accent={visualization.accent} />
+      <Suspense fallback={<LabSkeleton />}>
+        <Lab params={visualization.params ?? {}} accent={visualization.accent} />
+      </Suspense>
     </LabErrorBoundary>
   );
 }

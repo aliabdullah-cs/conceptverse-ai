@@ -12,4 +12,18 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    // Three.js is intentionally isolated in a lazy lab chunk (~720 kB) and is
+    // never part of the landing or lesson-text critical path.
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          three: ["three"],
+          "react-three": ["@react-three/fiber", "@react-three/drei"],
+        },
+      },
+    },
+  },
 });
