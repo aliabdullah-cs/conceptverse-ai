@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+package-lock.json
+playwright-report
+test-results
+labs-smoke.mjs
+smoke.mjs
+Dockerfile
+nginx.conf
